@@ -26,7 +26,7 @@ export const PROVIDERS: Provider[] = [
   { id: "netlify", name: "Netlify", category: "Infra", type: "statuspage", baseUrl: "https://www.netlifystatus.com", icon: "netlify" },
   { id: "atlassian", name: "Atlassian", category: "Productivity", type: "statuspage", baseUrl: "https://status.atlassian.com", icon: "atlassian" },
   { id: "twilio", name: "Twilio", category: "Comms", type: "statuspage", baseUrl: "https://status.twilio.com", icon: "twilio" },
-  { id: "datadog", name: "Datadog", category: "Monitoring", type: "statuspage", baseUrl: "https://status.datadoghq.com", icon: "datadog" },
+  { id: "datadog", name: "Datadog", category: "Monitoring", type: "statuspage", baseUrl: "https://datadog.statuspage.io", icon: "datadog" },
   { id: "reddit", name: "Reddit", category: "Social", type: "statuspage", baseUrl: "https://www.redditstatus.com", icon: "reddit" },
   { id: "hubspot", name: "HubSpot", category: "Marketing", type: "statuspage", baseUrl: "https://status.hubspot.com", icon: "hubspot" },
   { id: "mongodb", name: "MongoDB Cloud", category: "Database", type: "statuspage", baseUrl: "https://status.mongodb.com", icon: "mongodb" },

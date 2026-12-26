@@ -24,6 +24,7 @@ export default function DashboardPage() {
   const { selected } = useSelectedProviders();
   const [results, setResults] = useState<StatusResult[]>([]);
   const [fetching, setFetching] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [lastFetched, setLastFetched] = useState<Date | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -35,9 +36,13 @@ export default function DashboardPage() {
     setFetching(true);
     try {
       const res = await fetch(`/api/status?ids=${ids.join(",")}`);
+      if (!res.ok) throw new Error(`status ${res.status}`);
       const data = await res.json();
       setResults(data.results ?? []);
       setLastFetched(new Date());
+      setFailed(false);
+    } catch {
+      setFailed(true);
     } finally {
       setFetching(false);
     }
@@ -78,14 +83,15 @@ export default function DashboardPage() {
   }, [results]);
 
   return (
-    <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-[family-name:var(--font-plex-mono)] text-2xl font-bold tracking-tight text-[var(--fg)]">
             STATUS<span className="text-[var(--accent)]">_</span>HUB
           </h1>
           <p className="mt-1 font-[family-name:var(--font-plex-mono)] text-xs text-[var(--fg-dim)]">
-            {lastFetched ? `sync ${lastFetched.toLocaleTimeString()}` : "loading..."}
+            {failed && "connection failed, retrying. "}
+            {lastFetched ? `sync ${lastFetched.toLocaleTimeString()}` : !failed && selected.length > 0 && "loading..."}
           </p>
         </div>
         <div className="flex gap-2">
@@ -175,6 +181,6 @@ export default function DashboardPage() {
           </div>
         </>
       )}
-    </div>
+    </main>
   );
 }

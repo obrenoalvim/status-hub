@@ -61,7 +61,7 @@ na tela de escolha em `/select`.
 
 `NEXT_PUBLIC_SITE_URL`: a origem real do deploy, usada pra montar URLs absolutas em
 metadata, sitemap, `robots.txt`, imagem OG, JSON-LD e `llms.txt` (ver `lib/site.ts`).
-Opcional; usa `https://status-hub.vercel.app` como padrão se não definida.
+Opcional; usa `https://status-hub-kappa.vercel.app` como padrão se não definida.
 
 ## Scripts
 

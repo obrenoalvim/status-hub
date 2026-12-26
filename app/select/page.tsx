@@ -54,7 +54,7 @@ export default function SelectPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6">
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
           <h1 className="font-[family-name:var(--font-plex-mono)] text-2xl font-bold tracking-tight text-[var(--fg)]">
@@ -134,6 +134,6 @@ export default function SelectPage() {
           Save and view dashboard
         </button>
       </div>
-    </div>
+    </main>
   );
 }

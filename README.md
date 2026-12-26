@@ -61,7 +61,7 @@ on the picker at `/select`.
 
 `NEXT_PUBLIC_SITE_URL`: the real deployed origin, used to build absolute URLs for
 metadata, the sitemap, `robots.txt`, the OG image, JSON-LD, and `llms.txt` (see
-`lib/site.ts`). Optional; falls back to `https://status-hub.vercel.app` if unset.
+`lib/site.ts`). Optional; falls back to `https://status-hub-kappa.vercel.app` if unset.
 
 ## Scripts
 
